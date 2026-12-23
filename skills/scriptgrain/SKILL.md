@@ -1,10 +1,10 @@
 ---
 name: scriptgrain
-description: Write in a person's own measured voice with the ScriptGrain MCP server. Use when the user wants AI drafts that sound like them, wants to build a voice profile from their own writing, score a draft or any text against their voice (0 to 1, with the measured numbers), polish a draft toward their voice, check whether pages sound like one writer, or avoid repeating what they have already written. Needs the remote server https://mcp.scriptgrain.com/mcp (OAuth or a ScriptGrain API key, every plan including Free); https://mcp.scriptgrain.com/try works with no account.
+description: Write in a person's own measured voice with the ScriptGrain MCP server. Use when the user wants AI drafts that sound like them, wants to build a voice profile from their own writing, score a draft or any text against their voice (0 to 1; measured numbers on paid plans), polish a draft toward their voice, check whether pages sound like one writer, or avoid repeating what they have already written. Needs the remote server https://mcp.scriptgrain.com/mcp (OAuth or a ScriptGrain API key, every plan including Free); https://mcp.scriptgrain.com/try works with no account.
 license: MIT
 metadata:
   server: https://mcp.scriptgrain.com/mcp
-  server-version: 1.23.1
+  server-version: 1.24.0
   homepage: https://scriptgrain.com
 ---
 
@@ -14,7 +14,7 @@ ScriptGrain measures a writing voice from writing the person has already done:
 45 attributes in eight groups (lexical, syntax, tone and register, rhetoric,
 punctuation and format, function words, content patterns, quirks and cadence).
 It drafts in that voice and scores any text against it from 0 to 1, with the
-per-feature numbers behind the score. This skill is the working method for its
+per-feature numbers behind the score on paid plans. This skill is the working method for its
 remote MCP server; the tools do the measuring, so report what they return and
 never estimate a score yourself.
 
@@ -43,18 +43,19 @@ imitate the tools by guessing scores or attributes.
 `https://mcp.scriptgrain.com/try` needs no key or sign-in. Call `start_session`
 first: it returns a `guest_token` (pass it to every other call), a `claim_url`
 and the limits. A guest gets one voice profile, one extraction and no drafts,
-with `create_profile`, `get_profile`, `check_voice_match`, `compare_voice` and
-`claim_status`. Give the person the `claim_url`: it keeps the profile in a free
+with `create_profile`, `get_profile`, `get_voice_brief`, `check_voice_match`,
+`compare_voice` and `claim_status`. Give the person the `claim_url`: it keeps the profile in a free
 account or deletes it. Unclaimed sessions are archived after 7 days. At most 3
 sessions a day from one network, so reuse the token you have; checks are 5 an
 hour per network.
 
 ## Workflow 1: build a voice profile
 
-1. Gather writing the user wrote themselves: messages they typed to you,
-   documents or emails they shared, posts of theirs you can read. Use their
-   exact words. Never send your notes or summaries about them, and never text
-   you or another AI wrote or rewrote: that would measure the wrong voice.
+1. Ask the user to paste or attach the pieces they want measured, written by
+   them. Use only what they give you for this. Do not search past
+   conversations, memory or their files for samples, and never send your notes
+   about them or text an AI wrote or rewrote: that would measure the wrong
+   voice.
 2. Tell the user which pieces you are about to send, then call
    `create_profile`. 1 to 20 samples, each under 5,000 words; a sample needs
    50+ words to count; 3+ samples totalling 3,000+ words gives a confident
@@ -62,8 +63,8 @@ hour per network.
 3. Show the user `samples_used` from the result (each piece's first line and
    word count).
 4. Poll `get_profile` about every 10 seconds until `status` is `complete`
-   (usually under a minute). Then read them the narrative and the attributes
-   that stand out.
+   (usually under a minute). Then read them the narrative and the traits that
+   stand out (`get_voice_brief`; the 45 values come with paid plans).
 
 To build a profile from a public brand website instead, `mimic_brand` asks for
 the user's explicit consent that they own or may use the site. Get it first.
@@ -119,10 +120,14 @@ public URL) against a main piece. Bands: 0.8+ on voice, 0.55 to 0.8 drifting
 
 ## Costs
 
-Scoring, outlines, reading, memory and saving edits are free. Drafts, polish
-and humanise use plan credits by length: up to 5,000 words 1 credit, up to
-10,000 words 2, up to 15,000 words 3 (the longest one piece can be); each
-extra variant costs its own credit. `rewrite_page` is 1 credit per 1,500 words
+Scoring, outlines, reading and saving edits are free. Drafts, polish and
+humanise use plan credits by length: 1 credit per 1,000 words, rounded up
+(15,000 words, the longest one piece can be, is 15); subscribers from before
+December 2026 keep their earlier tiers; each extra variant costs its own
+credits. The Free plan reads less: the voice brief instead of the 45 values,
+the three habits that slipped instead of per-feature numbers (50 scores a
+day), memory topics only, no `check_novelty` or `what_next`, and 3 polish runs
+for the life of the account. `rewrite_page` is 1 credit per 1,500 words
 on paid plans. If a call is refused for credits, `get_billing` shows the plan
 and what is left; `upgrade_plan` returns a Stripe-hosted link, and nothing is
 ever charged through the connector. Limits: 60 requests a minute per key.

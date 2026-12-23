@@ -1,7 +1,7 @@
 # Example 2: draft in your voice, score it, polish it, save your edit
 
 **You need:** a complete voice profile (example 1) and generation credits:
-each draft uses one (plans and credits: https://scriptgrain.com/pricing).
+1 credit per 1,000 words, rounded up (the Free plan has one free draft) (plans and credits: https://scriptgrain.com/pricing).
 Scoring, outlines and saving edits are free; without credits the assistant
 gets a clear `out_of_credits` error.
 
@@ -39,8 +39,8 @@ Or use the server's built-in prompt `write_in_my_voice`.
    > Polish it toward 0.9.
 
    `polish` measures the draft against the profile, revises the specific
-   features that diverge, and re-measures, up to three passes. It costs one
-   credit, or nothing if the draft already clears the target.
+   features that diverge, and re-measures, up to three passes. It costs 1
+   credit per 1,000 words, or nothing if the draft already clears the target.
 
 4. Edit the draft yourself, or ask the assistant to, then check the edit is
    still you with the free `check_voice_match`:
@@ -49,8 +49,9 @@ Or use the server's built-in prompt `write_in_my_voice`.
    { "profile_id": "<your profile id>", "text": "<your edited post>" }
    ```
 
-   It returns the score plus a `deltas` array: each measured feature, the
-   draft's number against the profile's, and how close they are.
+   It returns the score plus, on paid plans, a `deltas` array: each measured
+   feature, the draft's number against the profile's, and how close they
+   are. The Free plan gets the three habits that slipped, in words.
 
 5. When you are happy, say so. The assistant calls `save_edit` with the
    `generation_id` and your final text. The difference between the draft and
@@ -64,4 +65,5 @@ Once a profile's memory holds some of your pieces, ask first:
 > Have I already made this argument? Check it with ScriptGrain.
 
 `check_novelty` answers repeats, builds on, or new, with the closest earlier
-pieces quoted and up to three angles that add something. It is free.
+pieces quoted and up to three angles that add something. It uses no credit
+and needs a paid plan.

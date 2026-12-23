@@ -1,0 +1,27 @@
+{
+  "name": "scriptgrain",
+  "displayName": "ScriptGrain",
+  "version": "1.24.0",
+  "description": "Your writing voice measured across 45 attributes; drafts in that voice, scored against it. Remote MCP server plus an agent skill for using it.",
+  "author": {
+    "name": "Adapt Progress Evolve Limited",
+    "email": "support@scriptgrain.com",
+    "url": "https://scriptgrain.com"
+  },
+  "homepage": "https://scriptgrain.com",
+  "repository": "https://github.com/StovBuilds/scriptgrain-mcp",
+  "license": "MIT",
+  "keywords": [
+    "writing",
+    "voice",
+    "brand-voice",
+    "stylometry",
+    "mcp",
+    "content"
+  ],
+  "icon": "./assets/logo.png",
+  "documentationUrl": "https://scriptgrain.com/docs/mcp.md",
+  "supportUrl": "https://scriptgrain.com/support",
+  "privacyPolicyUrl": "https://scriptgrain.com/privacy",
+  "termsOfServiceUrl": "https://scriptgrain.com/terms"
+}

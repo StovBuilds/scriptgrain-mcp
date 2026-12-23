@@ -12,8 +12,8 @@ human-written prose only: an AI draft gives the profile the wrong voice.
 >
 > [paste the three posts]
 
-Or use the server's built-in prompt `build_my_voice_profile`, which gathers
-the samples with you and confirms before it creates anything.
+Or use the server's built-in prompt `build_my_voice_profile`, and paste the
+pieces you want measured when it asks.
 
 ## What happens
 
@@ -28,19 +28,20 @@ the samples with you and confirms before it creates anything.
    ```
 
    This uses one extraction slot from your plan. Extraction runs in the
-   background for about one to three minutes (five extractions an hour at
+   background, usually in under a minute (five extractions an hour at
    most).
 
 2. It polls `get_profile` with the returned `profile_id` about every ten
    seconds. While the analysis runs, the response carries `progress_percent`.
 
 3. When `status` is `complete`, `get_profile` returns the narrative
-   description of how you write and all 45 measured attributes, with the
-   profile's confidence score.
+   description of how you write and the profile's confidence score. Paid
+   plans also get all 45 measured attributes; the Free plan gets the voice
+   brief (five distinctive traits) in their place.
 
 ## Reading the result
 
-Ask for the parts that are hard to see in your own writing:
+On a paid plan, ask for the parts that are hard to see in your own writing:
 
 > Which five attributes are most distinctive about me, and what are the
 > numbers?
