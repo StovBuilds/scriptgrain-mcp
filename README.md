@@ -7,10 +7,11 @@ voice profile from your own writing, draft in that voice, and score any text
 against it.
 
 - **Endpoint:** `https://mcp.scriptgrain.com/mcp` (streamable HTTP, answered as plain JSON; legacy SSE at `https://mcp.scriptgrain.com/sse`)
+- **Claude plugin endpoint:** `https://mcp.scriptgrain.com/claude` is the same server and sign-in without `humanize`, `ai_detect` and `upgrade_plan` (39 tools). The Claude plugin in this repository uses it. The other setups below use `/mcp`, which has all 42
 - **No account yet?** `https://mcp.scriptgrain.com/try` needs no key or sign-in: `start_session` gives your assistant a 7-day guest session that builds one voice profile and scores text against it, then hands you a link to keep it in a free account
 - **Auth:** OAuth 2.0 (sign in with your ScriptGrain account on the consent page; used by claude.ai and ChatGPT connectors), or a ScriptGrain API key sent as `Authorization: Bearer sg_live_...`
 - **Plans:** every plan, including Free. Drafting uses credits from your plan (1 credit per 1,000 words). The Free plan reads less than the paid plans do (see [What the Free plan reads](#what-the-free-plan-reads))
-- **Server version:** 1.24.0, 42 tools and 2 prompts; every tool has a title and read-only / destructive hints
+- **Server version:** 1.26.0, 42 tools and 2 prompts; every tool has a title and read-only / destructive hints
 - **Building a profile:** you choose the pieces. Paste or attach writing you wrote yourself, never AI-written text
 - **Website:** https://scriptgrain.com · **Docs:** https://scriptgrain.com/docs/mcp.md · **REST API:** https://scriptgrain.com/docs/api.md
 
@@ -25,7 +26,8 @@ Cursor (`.cursor-plugin/plugin.json`). It holds two things: the remote MCP
 server entry in [`.mcp.json`](.mcp.json) and the agent skill in
 [`skills/scriptgrain/SKILL.md`](skills/scriptgrain/SKILL.md). It runs no code
 on your machine: no hooks, scripts or package installs. The only server it
-connects to is `https://mcp.scriptgrain.com/mcp`, after you sign in.
+connects to is ScriptGrain's (`https://mcp.scriptgrain.com/claude` for Claude,
+`/mcp` on the same host for Cursor), after you sign in.
 
 Three things to ask once it is connected:
 
@@ -100,7 +102,7 @@ later call.
 
 ## Tools
 
-42 tools, listed from the server's own registrations (server 1.24.0). The tools that delete or overwrite (`delete_memory`, `forget_piece`, `edit_memory`, `remove_monitor_url`, `set_voice_brain`, `delete_brief_template`, `restore_draft_version`, `save_edit`) are marked destructive, so your client can ask before running them.
+42 tools on `/mcp`, listed from the server's own registrations (server 1.26.0); 39 on `/claude`. The tools that delete or overwrite (`delete_memory`, `forget_piece`, `edit_memory`, `remove_monitor_url`, `set_voice_brain`, `delete_brief_template`, `restore_draft_version`, `save_edit`, `polish`) are marked destructive, so your client can ask before running them.
 Credits are from your ScriptGrain plan; "free" means no credit is used.
 
 Drafts, polish and humanise are priced by length: 1 credit per 1,000 words,
@@ -131,8 +133,8 @@ charged as the words are delivered, never above the cap for the length asked.
 | `check_voice_match` | Scores any text against a profile; per-feature numbers on paid plans, the three habits that slipped on Free (50 scores a day) | Free |
 | `compare_voice` | No profile needed: scores up to three pieces (text or URL) against a main piece | Free |
 | `polish` | Revises a draft toward a voice-match target (default 0.9), up to 3 passes; over 3,000 words it runs in the background | 1 credit per 1,000 words; free if the draft already passes. Free plan: 3 runs up to 3,000 words for the life of the account |
-| `humanize` | Rewrites text (or a saved draft) to remove measurable machine-writing tells while keeping every fact, up to 3 passes; over 3,000 words it runs in the background | 1 credit per 1,000 words; free if the text already passes (up to 3,000 words) |
-| `ai_detect` | Stylometric human-vs-AI reading of any text of 50+ words | Free |
+| `humanize` | Line-edits text (or a saved draft) for clear, natural prose: stock phrases, repetition and flat rhythm out; meaning, voice and facts kept. A light edit that often finds nothing to fix and works towards no detector score. Over 3,000 words it runs in the background. Not on `/claude` | 1 credit per 1,000 words; free when nothing changes |
+| `ai_detect` | Stylometric human-vs-AI reading of any text of 50+ words. Not on `/claude` | Free |
 | `rewrite_page` | Rewrites a public web page's copy in your voice, block by block; prices, legal lines and button labels are left alone | 1 credit per 1,500 words; paid plans |
 | `save_edit` | Saves your final edit of a draft, so the profile learns from the difference | Free |
 | `list_generations` | Lists past drafts with their scores | Free |
@@ -182,7 +184,7 @@ charged as the words are delivered, never above the cap for the length asked.
 |---|---|---|
 | `get_billing` | Plan, remaining credits and renewal date | Free |
 | `get_invoice` | The latest invoice with a PDF link | Free |
-| `upgrade_plan` | A Stripe-hosted link to upgrade or manage the plan; nothing is charged through the connector | Free |
+| `upgrade_plan` | A Stripe-hosted link to upgrade or manage the plan; nothing is charged through the connector. Not on `/claude` | Free |
 
 ### Prompts
 

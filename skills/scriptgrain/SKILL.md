@@ -4,7 +4,7 @@ description: Write in a person's own measured voice with the ScriptGrain MCP ser
 license: MIT
 metadata:
   server: https://mcp.scriptgrain.com/mcp
-  server-version: 1.24.0
+  server-version: 1.26.0
   homepage: https://scriptgrain.com
 ---
 
@@ -22,6 +22,9 @@ never estimate a score yourself.
 
 - Endpoint: `https://mcp.scriptgrain.com/mcp` (streamable HTTP; every POST is
   answered as plain JSON). Legacy SSE: `https://mcp.scriptgrain.com/sse`.
+- The Claude plugin uses `https://mcp.scriptgrain.com/claude`: the same server
+  without `humanize`, `ai_detect` and `upgrade_plan`. If those tools are
+  missing, that is why; carry on without them.
 - Auth: OAuth (the client opens ScriptGrain's consent page), or the header
   `Authorization: Bearer sg_live_...` with a key from
   https://scriptgrain.com/settings?tab=api. Every plan, including Free, has
@@ -97,9 +100,11 @@ the user's explicit consent that they own or may use the site. Get it first.
    `generation_id` and their final version. The difference feeds the
    profile's learning, so later drafts start closer.
 
-`humanize` is a different job: it rewrites text to remove measurable
-machine-writing tells while keeping structure, tone and every fact, with no
-profile. If both are wanted, polish first and humanize last.
+`humanize` (not in the Claude plugin) is a different job: a light line edit for
+clear, natural prose, with no profile. It takes out stock phrases, repetition
+and flat rhythm and keeps meaning, voice and facts. It often finds nothing to
+fix and returns `skipped: true`; say so and keep the original. It promises
+nothing about AI detectors. If both are wanted, polish first and humanize last.
 
 ## Workflow 3: does this sound like one writer? (no profile needed)
 
@@ -129,15 +134,16 @@ the three habits that slipped instead of per-feature numbers (50 scores a
 day), memory topics only, no `check_novelty` or `what_next`, and 3 polish runs
 for the life of the account. `rewrite_page` is 1 credit per 1,500 words
 on paid plans. If a call is refused for credits, `get_billing` shows the plan
-and what is left; `upgrade_plan` returns a Stripe-hosted link, and nothing is
-ever charged through the connector. Limits: 60 requests a minute per key.
+and what is left. `upgrade_plan` (not in the Claude plugin) returns a
+Stripe-hosted link. Nothing is ever charged through the connector. Limits: 60 requests a minute per key.
 
 ## Ask before these
 
 The server marks these tools destructive, so confirm with the user first:
 `delete_memory`, `forget_piece`, `edit_memory`, `set_voice_brain`,
-`remove_monitor_url`, `delete_brief_template`, `restore_draft_version` and
-`save_edit` (saving again replaces the previous edit for that draft).
+`remove_monitor_url`, `delete_brief_template`, `restore_draft_version`,
+`polish` (with `save` it replaces the saved draft) and `save_edit` (saving
+again replaces the previous edit for that draft).
 
 ## Other tools
 
@@ -150,10 +156,12 @@ The server marks these tools destructive, so confirm with the user first:
 - Saved briefs: `list_brief_templates`, `save_brief_template` (`template_id`
   on `create_outline` or `generate_content`).
 - History: `list_generations`, `get_generation`, `list_draft_versions`.
-- Detector: `ai_detect` reads any text of 50+ words as human or AI, free.
-- Account: `get_billing`, `get_invoice`, `upgrade_plan`.
+- Not in the Claude plugin: `ai_detect` reads any text of 50+ words as human or
+  AI, free.
+- Account: `get_billing`, `get_invoice`, `upgrade_plan` (not in the Claude plugin).
 - Prompts: `write_in_my_voice`, `build_my_voice_profile`.
 
 The full tool list with costs: https://scriptgrain.com/reference/mcp-tool-reference
-and https://scriptgrain.com/docs/mcp.md. Data handling (writing is measured,
-never trained on): https://scriptgrain.com/trust.
+and https://scriptgrain.com/docs/mcp.md. How writing is stored, which AI
+providers see it, and what their terms say about training:
+https://scriptgrain.com/trust.
