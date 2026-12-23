@@ -1,7 +1,8 @@
 {
   "mcpServers": {
     "scriptgrain": {
-      "url": "https://mcp.scriptgrain.com/mcp"
+      "type": "http",
+      "url": "https://mcp.scriptgrain.com/claude"
     }
   }
 }

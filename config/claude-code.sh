@@ -6,6 +6,6 @@
 claude mcp add --transport http scriptgrain https://mcp.scriptgrain.com/mcp
 
 # Or with an API key from https://scriptgrain.com/settings?tab=api
-# (read it from the environment so it never lands in shell history):
+# (replace the placeholder; keep the real key out of version control):
 #   claude mcp add scriptgrain https://mcp.scriptgrain.com/mcp \
-#     --transport http --header "Authorization: Bearer $SCRIPTGRAIN_API_KEY"
+#     --transport http --header "Authorization: Bearer sg_live_<your-secret>"
